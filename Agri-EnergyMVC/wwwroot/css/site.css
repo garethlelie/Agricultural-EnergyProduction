@@ -1,0 +1,225 @@
+/* Custom CSS for agriculture-focused ecosystem farming hub */
+
+:root {
+    --primary-color: #3e8914;
+    --primary-hover: #2c6310;
+    --secondary-color: #f39237;
+    --accent-color: #5c9ead;
+    --light-green: #dcedc8;
+    --dark-green: #1b5e20;
+    --earth-brown: #795548;
+    --light-brown: #d7ccc8;
+    --success-color: #4CAF50;
+    --warning-color: #FFA000;
+    --danger-color: #D32F2F;
+    --text-color: #263238;
+}
+
+/* Global styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-color);
+    background-color: #f8f9fa;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%233e8914' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Override Bootstrap primary colors */
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+    .btn-primary:hover, .btn-primary:focus, .btn-primary:active {
+        background-color: var(--primary-hover) !important;
+        border-color: var(--primary-hover) !important;
+    }
+
+.btn-success {
+    background-color: var(--success-color);
+    border-color: var(--success-color);
+}
+
+.btn-outline-primary {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+    .btn-outline-primary:hover {
+        background-color: var(--primary-color);
+        border-color: var(--primary-color);
+    }
+
+.btn-outline-success {
+    color: var(--success-color);
+    border-color: var(--success-color);
+}
+
+/* Header styling */
+.navbar {
+    background-color: white !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    color: var(--primary-color) !important;
+}
+
+.nav-link {
+    font-weight: 500;
+}
+
+    .nav-link:hover {
+        color: var(--primary-color) !important;
+    }
+
+/* Footer styling */
+.footer {
+    background-color: #f8f9fa;
+    color: #6c757d;
+    padding: 1.5rem 0;
+}
+
+/* Card styling */
+.card {
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+}
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+
+.card-header {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: 600;
+    padding: 1rem;
+}
+
+.card-title {
+    color: var(--primary-color);
+}
+
+/* Table styling */
+.table-dark thead {
+    background-color: var(--dark-green);
+    color: white;
+}
+
+.table-bordered {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: var(--light-green);
+}
+
+/* Form styling */
+.form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(62, 137, 20, 0.25);
+}
+
+.form-label {
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+/* Dashboard cards */
+.dashboard-card {
+    text-align: center;
+    height: 100%;
+}
+
+    .dashboard-card .card-body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+.dashboard-icon {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    color: var(--primary-color);
+}
+
+/* Banner styling */
+.eco-banner {
+    background: linear-gradient(135deg, var(--light-green) 0%, var(--primary-color) 100%);
+    color: white;
+    padding: 2.5rem 0;
+    margin-bottom: 2rem;
+    border-radius: 8px;
+}
+
+    .eco-banner h1 {
+        font-weight: 700;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+    }
+
+/* Product cards */
+.product-card {
+    height: 100%;
+}
+
+    .product-card .card-img-top {
+        height: 200px;
+        object-fit: cover;
+    }
+
+.product-category {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    background-color: var(--light-green);
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--dark-green);
+}
+
+/* Alerts */
+.alert-success {
+    background-color: #e8f5e9;
+    border-color: #c8e6c9;
+    color: var(--dark-green);
+}
+
+.alert-danger {
+    background-color: #ffebee;
+    border-color: #ffcdd2;
+    color: var(--danger-color);
+}
+
+/* Filter form */
+.filter-form {
+    background-color: var(--light-green);
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+}
+
+/* Custom badges */
+.badge-farmer {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.35rem 0.65rem;
+}
+
+.badge-employee {
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 0.35rem 0.65rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .card {
+        margin-bottom: 1.5rem;
+    }
+}

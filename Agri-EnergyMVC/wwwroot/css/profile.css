@@ -1,0 +1,118 @@
+﻿/* Profile Page Specific Styles */
+
+.profile-header {
+    background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 0.25rem 0.25rem 0 0;
+    margin-bottom: 2rem;
+}
+
+    .profile-header h1 {
+        font-size: 2.2rem;
+        margin: 0;
+        font-weight: 600;
+    }
+
+.profile-card {
+    background-color: white;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+    overflow: hidden;
+}
+
+.profile-section {
+    padding: 1.5rem;
+}
+
+.profile-section-header {
+    background-color: #f5f9f5;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 0.8rem 1.5rem;
+    font-weight: 600;
+    color: #2e7d32;
+    font-size: 1.2rem;
+}
+
+.profile-info-row {
+    display: flex;
+    border-bottom: 1px solid #f0f0f0;
+    padding: 0.75rem 0;
+}
+
+    .profile-info-row:last-child {
+        border-bottom: none;
+    }
+
+.profile-info-label {
+    font-weight: 600;
+    color: #555;
+    width: 35%;
+    padding-right: 1rem;
+}
+
+.profile-info-value {
+    width: 65%;
+    color: #333;
+}
+
+.profile-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+.btn-dashboard {
+    background-color: #757575;
+    color: white;
+    padding: 0.5rem 1.25rem;
+    border-radius: 0.25rem;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+    .btn-dashboard:hover {
+        background-color: #616161;
+        color: white;
+    }
+
+.btn-edit-profile {
+    background-color: #4caf50;
+    color: white;
+    padding: 0.5rem 1.25rem;
+    border-radius: 0.25rem;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+    .btn-edit-profile:hover {
+        background-color: #3d8b40;
+        color: white;
+    }
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .profile-info-label, .profile-info-value {
+        width: 50%;
+    }
+}
+
+@media (max-width: 576px) {
+    .profile-info-row {
+        flex-direction: column;
+    }
+
+    .profile-info-label, .profile-info-value {
+        width: 100%;
+    }
+
+    .profile-info-label {
+        margin-bottom: 0.25rem;
+    }
+}
+
+/*Refeerences:
+w3schools. (n.d.-a). W3.CSS Template. https://www.w3schools.com/w3css/w3css_templates.asp (Accessed 5/14/2025)*/

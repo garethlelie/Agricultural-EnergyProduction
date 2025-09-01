@@ -1,0 +1,206 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+    Layout = "_Layout";
+}
+
+<div class="eco-banner text-center py-5 mb-5">
+    <div class="container">
+        <h1 class="display-4 mb-3">Agricultural Energy Production</h1>
+        <p class="lead mb-0">
+            Connecting farmers with sustainable energy solutions for a greener future
+        </p>
+    </div>
+</div>
+
+<div class="container">
+    @if (!User.Identity.IsAuthenticated)
+    {
+        <div class="row mb-5">
+            <div class="col-md-6 mb-4 mb-md-0">
+                <div class="card h-100">
+                    <div class="card-body d-flex flex-column">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-tractor dashboard-icon"></i>
+                            <h3 class="card-title">Farmer Portal</h3>
+                        </div>
+                        <p class="card-text flex-grow-1">
+                            As a farmer, you can manage your agricultural products and contribute to sustainable energy production.
+                            Track your contributions and see how your farm is making a difference in renewable energy.
+                        </p>
+                        <div class="mt-auto">
+                            <a href="@Url.Action("Login", "Accounts", new { returnUrl = Url.Action("Dashboard", "Farmer") })"
+                               class="btn btn-primary btn-lg w-100">
+                                <i class="fas fa-sign-in-alt me-2"></i> Farmer Login
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4 mb-md-0">
+                <div class="card h-100">
+                    <div class="card-body d-flex flex-column">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-user-tie dashboard-icon"></i>
+                            <h3 class="card-title">Employee Portal</h3>
+                        </div>
+                        <p class="card-text flex-grow-1">
+                            As an employee, you can manage farmers, track products, and oversee the entire ecosystem.
+                            Help facilitate the connection between agricultural production and sustainable energy.
+                        </p>
+                        <div class="mt-auto">
+                            <a href="@Url.Action("Login", "Accounts", new { returnUrl = Url.Action("Dashboard", "Employee") })"
+                               class="btn btn-success btn-lg w-100">
+                                <i class="fas fa-sign-in-alt me-2"></i> Employee Login
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-5 mb-4">
+            <div class="col-12 text-center">
+                <h2 class="section-title">Our Ecosystem Approach</h2>
+                <p class="lead text-muted">Creating sustainable connections between agriculture and energy</p>
+            </div>
+        </div>
+
+        <div class="row mb-5">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-leaf dashboard-icon"></i>
+                        <h4 class="mt-4 mb-3">Sustainable Farming</h4>
+                        <p class="card-text text-muted">
+                            Promoting farming practices that reduce environmental impact while maximizing energy production potential.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-solar-panel dashboard-icon"></i>
+                        <h4 class="mt-4 mb-3">Renewable Energy</h4>
+                        <p class="card-text text-muted">
+                            Converting agricultural byproducts into clean, renewable energy sources that benefit communities.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-handshake dashboard-icon"></i>
+                        <h4 class="mt-4 mb-3">Community Connection</h4>
+                        <p class="card-text text-muted">
+                            Building strong relationships between farmers, energy producers, and the communities they serve.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="text-center mb-5">
+            @if (User.IsInRole("Farmer"))
+            {
+                <div class="card mb-4">
+                    <div class="card-body py-5">
+                        <h2>Welcome back, @User.FindFirst(System.Security.Claims.ClaimTypes.GivenName)?.Value!</h2>
+                        <p class="lead mt-3">Manage your agricultural contributions and track your energy production impact.</p>
+                        <a href="@Url.Action("Dashboard", "Farmer")" class="btn btn-primary btn-lg mt-3">
+                            <i class="fas fa-tachometer-alt me-2"></i> Go to My Dashboard
+                        </a>
+                    </div>
+                </div>
+
+                <div class="row mt-5">
+                    <div class="col-md-6 mb-4">
+                        <div class="card dashboard-card h-100">
+                            <div class="card-body">
+                                <i class="fas fa-seedling dashboard-icon"></i>
+                                <h4>My Products</h4>
+                                <p class="text-muted">View and manage all your registered agricultural products.</p>
+                                <a href="@Url.Action("Index", "Product")" class="btn btn-outline-primary mt-3">View Products</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="card dashboard-card h-100">
+                            <div class="card-body">
+                                <i class="fas fa-plus-circle dashboard-icon"></i>
+                                <h4>Add New Product</h4>
+                                <p class="text-muted">Register a new agricultural product in the system.</p>
+                                <a href="@Url.Action("CreateProduct", "Product")" class="btn btn-outline-success mt-3">Add Product</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+            else if (User.IsInRole("Employee"))
+            {
+                <div class="card mb-4">
+                    <div class="card-body py-5">
+                        <h2>Welcome back, @User.FindFirst(System.Security.Claims.ClaimTypes.GivenName)?.Value!</h2>
+                        <p class="lead mt-3">Manage farmers, products, and oversee the agricultural energy ecosystem.</p>
+                        <a href="@Url.Action("Dashboard", "Employee")" class="btn btn-success btn-lg mt-3">
+                            <i class="fas fa-tachometer-alt me-2"></i> Go to My Dashboard
+                        </a>
+                    </div>
+                </div>
+
+                <div class="row mt-5">
+                    <div class="col-md-4 mb-4">
+                        <div class="card dashboard-card h-100">
+                            <div class="card-body">
+                                <i class="fas fa-users dashboard-icon"></i>
+                                <h4>Farmer Management</h4>
+                                <p class="text-muted">View, add, and manage farmers in the system.</p>
+                                <a href="@Url.Action("Index", "Farmer")" class="btn btn-outline-primary mt-3">View Farmers</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card dashboard-card h-100">
+                            <div class="card-body">
+                                <i class="fas fa-seedling dashboard-icon"></i>
+                                <h4>Product Catalog</h4>
+                                <p class="text-muted">Browse and manage all registered agricultural products.</p>
+                                <a href="@Url.Action("Index", "Product")" class="btn btn-outline-primary mt-3">View Products</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card dashboard-card h-100">
+                            <div class="card-body">
+                                <i class="fas fa-user-plus dashboard-icon"></i>
+                                <h4>Register Farmer</h4>
+                                <p class="text-muted">Add a new farmer to the ecosystem.</p>
+                                <a href="@Url.Action("CreateFarmer", "Farmer")" class="btn btn-outline-success mt-3">Add Farmer</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    @if (!string.IsNullOrEmpty(ViewBag.information))
+    {
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">System Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-0">@ViewBag.information</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+

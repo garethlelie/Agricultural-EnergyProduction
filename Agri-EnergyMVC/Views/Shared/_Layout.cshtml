@@ -1,0 +1,170 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - The Agri Energy Production </title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Agri_EnergyMVC.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom box-shadow py-3">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="fas fa-leaf me-2" style="color: var(--primary-color);"></i>
+                    <span>Agri Energy Connect</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-lg-inline-flex justify-content-between">
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">
+                                <i class="fas fa-home me-1"></i> Home
+                            </a>
+                        </li>
+
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            @if (User.IsInRole("Farmer"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-controller="Farmer" asp-action="Dashboard">
+                                        <i class="fas fa-tachometer-alt me-1"></i> Dashboard
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-controller="Product" asp-action="Index">
+                                        <i class="fas fa-seedling me-1"></i> My Products
+                                    </a>
+                                </li>
+                            }
+                            else if (User.IsInRole("Employee"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-controller="Employee" asp-action="Dashboard">
+                                        <i class="fas fa-tachometer-alt me-1"></i> Dashboard
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-controller="Farmer" asp-action="Index">
+                                        <i class="fas fa-users me-1"></i> Farmers
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-controller="Product" asp-action="Index">
+                                        <i class="fas fa-seedling me-1"></i> Products
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-controller="Employee" asp-action="Index">
+                                        <i class="fas fa-user-tie me-1"></i> Employees
+                                    </a>
+                                </li>
+                            }
+                        }
+                    </ul>
+
+                    <ul class="navbar-nav">
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center me-2" style="width: 32px; height: 32px; color: white;">
+                                        <i class="fas fa-user-circle"></i>
+                                    </div>
+                                    @if (User.IsInRole("Farmer"))
+                                    {
+                                        <span>@User.FindFirst(System.Security.Claims.ClaimTypes.GivenName)?.Value</span>
+                                        <span class="badge badge-farmer ms-2">Farmer</span>
+                                    }
+                                    else if (User.IsInRole("Employee"))
+                                    {
+                                        <span>@User.FindFirst(System.Security.Claims.ClaimTypes.GivenName)?.Value</span>
+                                        <span class="badge badge-employee ms-2">Employee</span>
+                                    }
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="userDropdown">
+                                    @if (User.IsInRole("Farmer"))
+                                    {
+                                        <li><a class="dropdown-item" asp-controller="Farmer" asp-action="Profile"><i class="fas fa-user me-2"></i> My Profile</a></li>
+                                    }
+                                    else if (User.IsInRole("Employee"))
+                                    {
+                                        <li><a class="dropdown-item" asp-controller="Employee" asp-action="Profile"><i class="fas fa-user me-2"></i> My Profile</a></li>
+                                    }
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" asp-controller="Accounts" asp-action="Logout"><i class="fas fa-sign-out-alt me-2"></i> Logout</a></li>
+                                </ul>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="btn btn-primary" asp-controller="Accounts" asp-action="Login">
+                                    <i class="fas fa-sign-in-alt me-2"></i> Login
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container mt-4">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted mt-5">
+        <div class="container py-4">
+            <div class="row">
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <h5 class="text-dark">Agri Energy Connect</h5>
+                    <p class="text-muted">Building sustainable agricultural practices and connecting farmers with green energy solutions.</p>
+                </div>
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <h5 class="text-dark">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="@Url.Action("Index", "Home")">Home</a></li>
+                        <li><a href="@Url.Action("Privacy", "Home")">Privacy</a></li>
+                        @if (!User.Identity.IsAuthenticated)
+                        {
+                            <li><a href="@Url.Action("Login", "Accounts")">Login</a></li>
+                        }
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="text-dark">Contact</h5>
+                    <address>
+                        <i class="fas fa-map-marker-alt me-2"></i> Cape Town, South Africa<br>
+                        <i class="fas fa-envelope me-2"></i> <a href="mailto:info@agrienergy.co.za">info@agrienergy.co.za</a><br>
+                        <i class="fas fa-phone me-2"></i> +27 21 123 4567
+                    </address>
+                </div>
+            </div>
+            <hr>
+            <div class="d-flex justify-content-between">
+                <div>&copy; 2025 - Agri Energy Connect</div>
+                <div class="social-icons">
+                    <a href="#" class="me-2"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="me-2"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="me-2"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

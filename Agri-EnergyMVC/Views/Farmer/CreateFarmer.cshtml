@@ -1,0 +1,77 @@
+﻿@model Farmer
+@{
+    ViewData["Title"] = "Create New Farmer";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">Create New Farmer</h3>
+                </div>
+                <div class="card-body">
+                    <form asp-action="CreateFarmer" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="FarmerName" class="form-label">First Name</label>
+                                <input asp-for="FarmerName" class="form-control" required />
+                                <span asp-validation-for="FarmerName" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="FarmerLastName" class="form-label">Last Name</label>
+                                <input asp-for="FarmerLastName" class="form-control" required />
+                                <span asp-validation-for="FarmerLastName" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="FarmerAge" class="form-label">Age</label>
+                                <input asp-for="FarmerAge" type="number" min="18" max="100" class="form-control" required />
+                                <span asp-validation-for="FarmerAge" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="FarmerEmail" class="form-label">Email</label>
+                                <input asp-for="FarmerEmail" type="email" class="form-control" required />
+                                <span asp-validation-for="FarmerEmail" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="FarmerAddress" class="form-label">Address</label>
+                            <textarea asp-for="FarmerAddress" class="form-control" rows="3" required></textarea>
+                            <span asp-validation-for="FarmerAddress" class="text-danger"></span>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="FarmerUsername" class="form-label">Username</label>
+                                <input asp-for="FarmerUsername" class="form-control" required />
+                                <span asp-validation-for="FarmerUsername" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="FarmerPassword" class="form-label">Password</label>
+                                <input asp-for="FarmerPassword" type="password" class="form-control" required />
+                                <span asp-validation-for="FarmerPassword" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2 mt-4">
+                            <button type="submit" class="btn btn-primary">Create Farmer</button>
+                            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

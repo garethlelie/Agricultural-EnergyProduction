@@ -1,0 +1,157 @@
+﻿@{
+    ViewData["Title"] = "Farmer Dashboard";
+}
+
+<div class="container">
+    <div class="eco-banner text-center py-4 mb-4">
+        <div class="container">
+            <h2 class="mb-2">Farmer Dashboard</h2>
+            <p class="mb-0">Manage your products and track your contributions to renewable energy</p>
+        </div>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle me-2"></i> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-circle me-2"></i> @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="row mb-4">
+        <div class="col-md-4 mb-4">
+            <div class="card dashboard-card h-100">
+                <div class="card-body">
+                    <div class="text-center mb-3">
+                        <i class="fas fa-seedling dashboard-icon"></i>
+                    </div>
+                    <h4 class="card-title text-center mb-3">My Products</h4>
+                    <p class="card-text text-muted">
+                        View and manage all your registered agricultural products that contribute to energy production.
+                    </p>
+                    <div class="text-center mt-4">
+                        <a href="@Url.Action("Index", "Product")" class="btn btn-primary">
+                            <i class="fas fa-list me-2"></i> View Products
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card dashboard-card h-100">
+                <div class="card-body">
+                    <div class="text-center mb-3">
+                        <i class="fas fa-plus-circle dashboard-icon"></i>
+                    </div>
+                    <h4 class="card-title text-center mb-3">Add New Product</h4>
+                    <p class="card-text text-muted">
+                        Register a new agricultural product in the system to contribute to the energy ecosystem.
+                    </p>
+                    <div class="text-center mt-4">
+                        <a href="@Url.Action("CreateProduct", "Product")" class="btn btn-success">
+                            <i class="fas fa-plus me-2"></i> Add Product
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card dashboard-card h-100">
+                <div class="card-body">
+                    <div class="text-center mb-3">
+                        <i class="fas fa-user-circle dashboard-icon"></i>
+                    </div>
+                    <h4 class="card-title text-center mb-3">My Profile</h4>
+                    <p class="card-text text-muted">
+                        View and update your farmer profile information and account settings.
+                    </p>
+                    <div class="text-center mt-4">
+                        <a href="@Url.Action("Profile", "Farmer")" class="btn btn-outline-primary">
+                            <i class="fas fa-user me-2"></i> View Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Your Energy Impact</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 text-center mb-3 mb-md-0">
+                            <div class="p-3 rounded" style="background-color: var(--light-green);">
+                                <i class="fas fa-leaf fa-2x mb-2" style="color: var(--primary-color);"></i>
+                                <h5>Sustainability Score</h5>
+                                <h2 class="text-primary">92%</h2>
+                            </div>
+                        </div>
+                        <div class="col-md-4 text-center mb-3 mb-md-0">
+                            <div class="p-3 rounded" style="background-color: var(--light-green);">
+                                <i class="fas fa-solar-panel fa-2x mb-2" style="color: var(--primary-color);"></i>
+                                <h5>Energy Produced</h5>
+                                <h2 class="text-primary">78 kWh</h2>
+                            </div>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <div class="p-3 rounded" style="background-color: var(--light-green);">
+                                <i class="fas fa-recycle fa-2x mb-2" style="color: var(--primary-color);"></i>
+                                <h5>CO₂ Reduced</h5>
+                                <h2 class="text-primary">235 kg</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Recent Activity</h5>
+                </div>
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between align-items-center py-3">
+                            <div>
+                                <i class="fas fa-plus-circle text-success me-2"></i>
+                                New product added: <strong>Organic Wheat</strong>
+                            </div>
+                            <span class="text-muted">Today</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center py-3">
+                            <div>
+                                <i class="fas fa-edit text-warning me-2"></i>
+                                Updated product: <strong>Corn Stalks</strong>
+                            </div>
+                            <span class="text-muted">Yesterday</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center py-3">
+                            <div>
+                                <i class="fas fa-chart-line text-primary me-2"></i>
+                                Energy contribution increased by <strong>12%</strong>
+                            </div>
+                            <span class="text-muted">3 days ago</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

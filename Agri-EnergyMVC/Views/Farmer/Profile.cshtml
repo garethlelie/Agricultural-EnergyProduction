@@ -1,0 +1,95 @@
+﻿@model Agri_EnergyMVC.Models.Farmer
+
+@{
+    ViewData["Title"] = "Farmer Profile";
+    Layout = "_Layout";
+}
+
+<link rel="stylesheet" href="~/css/profile.css" />
+
+<div class="container mt-5">
+    <!-- Page Heading -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-semibold">Farmer Profile</h2>
+        <div>
+            <a asp-action="Dashboard" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-arrow-left"></i> Back to Dashboard
+            </a>
+            <button class="btn btn-primary btn-sm ms-2" data-bs-toggle="modal" data-bs-target="#editProfileModal">
+                <i class="bi bi-pencil-square"></i> Edit Profile
+            </button>
+        </div>
+    </div>
+
+    <!-- Alert Messages -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <!-- Profile Content -->
+    <div class="row g-4">
+        <!-- Personal Information Card -->
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Personal Information</h5>
+                </div>
+                <div class="card-body">
+                    <dl class="row mb-0">
+                        <dt class="col-4 text-muted">ID:</dt>
+                        <dd class="col-8">@Model.FarmerID</dd>
+
+                        <dt class="col-4 text-muted">First Name:</dt>
+                        <dd class="col-8">@Model.FarmerName</dd>
+
+                        <dt class="col-4 text-muted">Last Name:</dt>
+                        <dd class="col-8">@Model.FarmerLastName</dd>
+
+                        <dt class="col-4 text-muted">Email:</dt>
+                        <dd class="col-8">@Model.FarmerEmail</dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+
+        <!-- Farm Information Card -->
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">Farm Information</h5>
+                </div>
+                <div class="card-body">
+                    <dl class="row mb-0">
+                        <dt class="col-4 text-muted">Farm Name:</dt>
+                        <dd class="col-8">@($"{Model.FarmerName}'s Farm")</dd>
+
+                        <dt class="col-4 text-muted">Address:</dt>
+                        <dd class="col-8">@Model.FarmerAddress</dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Profile Modal -->
+<div class="modal fade" id="editProfileModal" tabindex="-1" aria-labelledby="editProfileModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title" id="editProfileModalLabel">Edit Profile (Restricted)</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center p-4">
+                <

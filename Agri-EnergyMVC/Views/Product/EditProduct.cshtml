@@ -1,0 +1,52 @@
+﻿@model Product
+@{
+    ViewData["Title"] = "Edit Product";
+}
+<div class="container mt-4">
+    <h2 class="mb-4">
+        @if (ViewBag.FarmerName != null)
+        {
+            <span>Edit Product for @ViewBag.FarmerName</span>
+        }
+        else
+        {
+            <span>Edit Product</span>
+        }
+    </h2>
+
+    <form asp-action="EditProduct" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <input type="hidden" asp-for="ProductID" />
+        <input type="hidden" asp-for="FarmerID" />
+
+        <div class="mb-3">
+            <label asp-for="ProductName" class="form-label">Product Name</label>
+            <input asp-for="ProductName" class="form-control" required />
+            <span asp-validation-for="ProductName" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ProductCategory" class="form-label">Category</label>
+            <input asp-for="ProductCategory" class="form-control" required />
+            <span asp-validation-for="ProductCategory" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ProductDate" class="form-label">Date</label>
+            <input asp-for="ProductDate" type="date" class="form-control" required />
+            <span asp-validation-for="ProductDate" class="text-danger"></span>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+            <a asp-action="FarmerProducts" asp-route-id="@Model.FarmerID" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

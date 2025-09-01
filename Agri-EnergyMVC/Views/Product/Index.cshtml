@@ -1,0 +1,164 @@
+﻿@model List<Product>
+@{
+    ViewData["Title"] = "Products List";
+}
+
+<div class="container mt-4">
+    <div class="row mb-4">
+        <div class="col">
+            <h2>
+                @if (ViewBag.FarmerName != null)
+                {
+                    <span>Products for @ViewBag.FarmerName</span>
+                }
+                else
+                {
+                    <span>All Products</span>
+                }
+            </h2>
+        </div>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <!-- Filter Form -->
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Filter Products</h5>
+        </div>
+        <div class="card-body">
+            <form method="get" asp-action="Index" class="row">
+                <!-- Keep farmer ID if we're viewing a specific farmer's products -->
+                @if (ViewBag.FarmerId != null)
+                {
+                    <input type="hidden" name="farmerId" value="@ViewBag.FarmerId" />
+                }
+
+                <div class="col-md-4 mb-3">
+                    <label for="category" class="form-label">Category</label>
+                    <select name="category" class="form-select">
+                        <option value="">All Categories</option>
+                        @if (ViewBag.Categories != null)
+                        {
+                            foreach (var category in ViewBag.Categories)
+                            {
+                                if (ViewBag.CurrentCategory == category.Text)
+                                {
+                                    <option value="@category.Text" selected>@category.Text</option>
+                                }
+                                else
+                                {
+                                    <option value="@category.Text">@category.Text</option>
+                                }
+                            }
+                        }
+                    </select>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <label for="startDate" class="form-label">Start Date</label>
+                    <input type="date" name="startDate" class="form-control" value="@ViewBag.StartDate" />
+                </div>
+                <div class="col-md-3 mb-3">
+                    <label for="endDate" class="form-label">End Date</label>
+                    <input type="date" name="endDate" class="form-control" value="@ViewBag.EndDate" />
+                </div>
+                <div class="col-md-2 d-flex align-items-end mb-3">
+                    <button type="submit" class="btn btn-primary w-100">Apply Filters</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="mb-3">
+        @if (ViewBag.FarmerId != null)
+        {
+            <a asp-controller="Product" asp-action="CreateProduct" asp-route-farmerId="@ViewBag.FarmerId"
+               class="btn btn-success">Add New Product</a>
+        }
+        else
+        {
+            <a asp-controller="Product" asp-action="CreateProduct" class="btn btn-success">Add New Product</a>
+        }
+
+        @if (User.IsInRole("Employee"))
+        {
+            <a asp-controller="Farmer" asp-action="Index" class="btn btn-secondary">Back to Farmers</a>
+        }
+        else
+        {
+            <a asp-controller="Farmer" asp-action="Dashboard" class="btn btn-secondary">Back to Dashboard</a>
+        }
+    </div>
+
+    <!-- Products Table -->
+    @if (Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Date</th>
+                        @if (ViewBag.FarmerId == null && User.IsInRole("Employee"))
+                        {
+                            <th>Farmer</th>
+                        }
+
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var product in Model)
+                    {
+                        <tr>
+                            <td>@product.ProductID</td>
+                            <td>@product.ProductName</td>
+                            <td>@product.ProductCategory</td>
+                            <td>@product.ProductDate.ToShortDateString()</td>
+                            @if (ViewBag.FarmerId == null && User.IsInRole("Employee") && product.Farmer != null)
+                            {
+                                <td>
+                                    <a asp-controller="Product" asp-action="FarmerProducts" asp-route-id="@product.FarmerID">
+                                        @product.Farmer.FarmerName @product.Farmer.FarmerLastName
+                                    </a>
+                                </td>
+                            }
+                            <td>
+                               @*  <div class="btn-group" role="group">
+                                    <a asp-action="EditProduct" asp-route-id="@product.ProductID"
+                                       class="btn btn-sm btn-warning me-1">Edit</a>
+                                    <a asp-action="DeleteProduct" asp-route-id="@product.ProductID"
+                                       class="btn btn-sm btn-danger">Delete</a>
+                                </div> *@
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            <p>No products found matching your criteria.</p>
+            <a asp-controller="Product" asp-action="CreateProduct" asp-route-farmerId="@ViewBag.FarmerId"
+               class="btn btn-success mt-2">Add Your First Product</a>
+        </div>
+    }
+</div>

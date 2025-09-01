@@ -1,0 +1,6 @@
+@Agri_EnergyAPI_HostAddress = http://localhost:5228
+
+GET {{Agri_EnergyAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
